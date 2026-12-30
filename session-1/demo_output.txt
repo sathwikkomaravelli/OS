@@ -1,0 +1,132 @@
+=== Linux System Info ===
+User: komaravelli_sathwik
+Host: sathwik
+OS:   Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+
+=== 1. man (display manual page) ===
+$ man ls | head -n 12
+LS(1)                       General Commands Manual                       LS(1)
+
+NAME
+       ls  -  List  directory  contents.  Ignore files and directories starting
+       with a '.' by default
+
+SYNOPSIS
+       ls [--help] [--format] [-C ] [-l|--long]  [-x  ]  [-T|--tabsize]  [-m  ]
+       [--zero]  [-D|--dired]  [--hyperlink]  [-1  ]  [-o  ]  [-g  ]  [-n|--nu‐
+       meric-uid-gid]    [--quoting-style]     [-N|--literal]     [-b|--escape]
+       [-Q|--quote-name]    [-q|--hide-control-chars]    [--show-control-chars]
+       [--time]  [-c  ]  [-u  ]  [--hide]  [-I|--ignore]  [-B|--ignore-backups]
+
+=== 2. pwd (print working directory; note: lowercase 'pwd', not 'Pwd') ===
+$ pwd
+/mnt/c/Users/komar/Downloads/OS/session-1
+
+=== 3. mkdir & cd (create directories and navigate) ===
+$ mkdir -p /home/komaravelli_sathwik/linux_lab_demo/docs/archive /home/komaravelli_sathwik/linux_lab_demo/temp_empty
+$ cd /home/komaravelli_sathwik/linux_lab_demo
+$ pwd
+/home/komaravelli_sathwik/linux_lab_demo
+
+=== 4. ls (list directory contents) ===
+$ ls -la
+total 16
+drwxr-xr-x 4 komaravelli_sathwik komaravelli_sathwik 4096 Dec 30 09:06 .
+drwxr-x--- 5 komaravelli_sathwik komaravelli_sathwik 4096 Dec 30 09:06 ..
+drwxr-xr-x 3 komaravelli_sathwik komaravelli_sathwik 4096 Dec 30 09:06 docs
+drwxr-xr-x 2 komaravelli_sathwik komaravelli_sathwik 4096 Dec 30 09:06 temp_empty
+
+=== 5. touch (create empty files) ===
+$ touch notes.txt sample.txt
+$ ls -l
+total 8
+drwxr-xr-x 3 komaravelli_sathwik komaravelli_sathwik 4096 Dec 30 09:06 docs
+-rw-r--r-- 1 komaravelli_sathwik komaravelli_sathwik    0 Dec 30 09:06 notes.txt
+-rw-r--r-- 1 komaravelli_sathwik komaravelli_sathwik    0 Dec 30 09:06 sample.txt
+drwxr-xr-x 2 komaravelli_sathwik komaravelli_sathwik 4096 Dec 30 09:06 temp_empty
+
+=== 6. cat (create/write and display file contents) ===
+$ cat <<'EOF' > notes.txt
+$ cat notes.txt
+Line 1: Introduction to Linux File System
+Line 2: Using pwd to check the current directory
+Line 3: Using ls to list files and directories
+Line 4: Using cd to change directories
+Line 5: Using mkdir to create directories
+Line 6: Using rmdir to remove empty directories
+Line 7: Using touch to create empty files
+Line 8: Using cp to copy files
+Line 9: Using mv to move or rename files
+Line 10: Using rm to delete files
+Line 11: Using cat to display file contents
+Line 12: Using more to view files page by page
+Line 13: Using head to view the beginning of a file
+Line 14: Using tail to view the end of a file
+Line 15: End of sample file
+
+=== 7. more (view file contents page by page) ===
+$ more notes.txt | head -n 10   (non-interactive preview; interactively press Space for next page, q to quit)
+::::::::::::::
+notes.txt
+::::::::::::::
+Line 1: Introduction to Linux File System
+Line 2: Using pwd to check the current directory
+Line 3: Using ls to list files and directories
+Line 4: Using cd to change directories
+Line 5: Using mkdir to create directories
+Line 6: Using rmdir to remove empty directories
+Line 7: Using touch to create empty files
+
+=== 8. head (view first N lines) ===
+$ head -n 5 notes.txt
+Line 1: Introduction to Linux File System
+Line 2: Using pwd to check the current directory
+Line 3: Using ls to list files and directories
+Line 4: Using cd to change directories
+Line 5: Using mkdir to create directories
+
+=== 9. tail (view last N lines) ===
+$ tail -n 5 notes.txt
+Line 11: Using cat to display file contents
+Line 12: Using more to view files page by page
+Line 13: Using head to view the beginning of a file
+Line 14: Using tail to view the end of a file
+Line 15: End of sample file
+
+=== 10. cp (copy file) ===
+$ cp notes.txt docs/notes_backup.txt
+$ ls -l docs/
+total 8
+drwxr-xr-x 2 komaravelli_sathwik komaravelli_sathwik 4096 Dec 30 09:06 archive
+-rw-r--r-- 1 komaravelli_sathwik komaravelli_sathwik  632 Dec 30 09:06 notes_backup.txt
+
+=== 11. mv (move and rename files) ===
+$ mv sample.txt docs/renamed_sample.txt
+$ ls -l docs/
+total 8
+drwxr-xr-x 2 komaravelli_sathwik komaravelli_sathwik 4096 Dec 30 09:06 archive
+-rw-r--r-- 1 komaravelli_sathwik komaravelli_sathwik  632 Dec 30 09:06 notes_backup.txt
+-rw-r--r-- 1 komaravelli_sathwik komaravelli_sathwik    0 Dec 30 09:06 renamed_sample.txt
+$ mv docs/notes_backup.txt docs/archive/
+$ ls -l docs/archive/
+total 4
+-rw-r--r-- 1 komaravelli_sathwik komaravelli_sathwik 632 Dec 30 09:06 notes_backup.txt
+
+=== 12. rm (delete files) ===
+$ rm docs/renamed_sample.txt
+$ rm notes.txt
+$ ls -l docs/
+total 4
+drwxr-xr-x 2 komaravelli_sathwik komaravelli_sathwik 4096 Dec 30 09:06 archive
+
+=== 13. rmdir (remove empty directories) ===
+$ rmdir temp_empty
+$ rm docs/archive/notes_backup.txt
+$ rmdir docs/archive docs
+$ ls -la
+total 8
+drwxr-xr-x 2 komaravelli_sathwik komaravelli_sathwik 4096 Dec 30 09:06 .
+drwxr-x--- 5 komaravelli_sathwik komaravelli_sathwik 4096 Dec 30 09:06 ..
+
+=== Cleanup lab directory ===
+Done. Removed /home/komaravelli_sathwik/linux_lab_demo.
