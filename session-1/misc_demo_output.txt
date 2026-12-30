@@ -1,0 +1,180 @@
+=== Linux System Info ===
+User: komaravelli_sathwik
+Host: sathwik
+OS:   Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+
+=== 1. date (display date and time) ===
+$ date
+Wed Dec 30 09:34:07 UTC 2026
+$ date "+%d-%m-%Y"
+30-12-2026
+$ date "+%H:%M:%S"
+09:34:07
+$ date "+%A, %B %Y (%I:%M:%S %p)"
+Wednesday, December 2026 (09:34:07 AM)
+
+=== 2. cal (display calendar) ===
+$ cal 11 2026
+   November 2026      
+Su Mo Tu We Th Fr Sa  
+ 1  2  3  4  5  6  7  
+ 8  9 10 11 12 13 14  
+15 16 17 18 19 20 21  
+22 23 24 25 26 27 28  
+29 30                 
+                      
+
+=== 3. who (display logged-in users) ===
+$ who
+komaravelli_sathwik pts/1        2026-12-30 09:34
+
+=== 4. whoami (display current effective username) ===
+$ whoami
+komaravelli_sathwik
+
+=== 5. echo (display text, escape sequences, and variables) ===
+$ echo "Welcome to Operating Systems Lab"
+Welcome to Operating Systems Lab
+$ echo -e "Welcome to Linux\nOperating Systems Lab"
+Welcome to Linux
+Operating Systems Lab
+$ echo -e "Name\tBranch"
+Name	Branch
+$ echo "HOME=$HOME | USER=$USER | SHELL=$SHELL"
+HOME=/home/komaravelli_sathwik | USER=komaravelli_sathwik | SHELL=/bin/bash
+
+=== 6. clear (clear terminal screen) ===
+$ clear   (clears screen without deleting files/history; shortcut: Ctrl+L)
+(skipped ANSI screen-clear sequence in non-interactive capture to preserve readable output)
+
+=== 7. history (display command history) ===
+$ history   (demo entries seeded because scripts run non-interactively)
+    1  pwd
+    2  ls
+    3  mkdir -p OSLab/Session01
+    4  date
+    5  whoami
+    6  history
+
+=== 8. wc (count lines, words, bytes, chars, max width) ===
+$ wc file1.txt
+ 3  9 63 file1.txt
+$ wc -l file1.txt
+3 file1.txt
+$ wc -w file1.txt
+9 file1.txt
+$ wc -c file1.txt
+63 file1.txt
+$ wc -m file1.txt
+63 file1.txt
+$ wc -L file1.txt
+23 file1.txt
+
+=== 9. sort (sort file contents alphabetically/numerically) ===
+$ sort fruits.txt
+Apple
+Apple
+Banana
+Mango
+Orange
+$ sort -r fruits.txt
+Orange
+Mango
+Banana
+Apple
+Apple
+$ sort -u fruits.txt
+Apple
+Banana
+Mango
+Orange
+$ sort -n numbers.txt
+10
+20
+30
+40
+50
+$ sort -nr numbers.txt
+50
+40
+30
+20
+10
+
+=== 10. grep (search for patterns in a file) ===
+$ grep "CSE" students.txt
+Ravi CSE
+Rahul CSE
+$ grep -i "cse" students.txt
+Ravi CSE
+Rahul CSE
+$ grep -n "CSE" students.txt
+1:Ravi CSE
+3:Rahul CSE
+$ grep -c "CSE" students.txt
+2
+$ grep -v "CSE" students.txt
+Priya AIML
+Anjali ECE
+Kiran AIML
+
+=== 11. find (search files and directories) ===
+$ find . -name "file1.txt"
+./file1.txt
+$ find . -name "*.txt" | sort
+./empty_note.txt
+./file1.txt
+./fruits.txt
+./numbers.txt
+./students.txt
+$ find . -type f | sort
+./empty_note.txt
+./file1.txt
+./fruits.txt
+./numbers.txt
+./students.txt
+$ find . -type d | sort
+.
+./subdir
+$ find . -iname "FILE1.TXT"
+./file1.txt
+$ find . -type f -empty | sort
+./empty_note.txt
+
+=== 12. Output Redirection (> overwrite, >> append) ===
+$ date > output.txt
+$ whoami >> output.txt
+$ pwd >> output.txt
+$ cat output.txt
+Wed Dec 30 09:34:08 UTC 2026
+komaravelli_sathwik
+/home/komaravelli_sathwik/linux_lab_task2
+
+=== 13. Pipes (|) and Pipes with Redirection ===
+$ ls | wc -l
+7
+$ cat fruits.txt | sort
+Apple
+Apple
+Banana
+Mango
+Orange
+$ cat students.txt | grep "CSE"
+Ravi CSE
+Rahul CSE
+$ grep "CSE" students.txt | wc -l
+2
+$ cat fruits.txt | sort -u | head -n 3
+Apple
+Banana
+Mango
+$ cat students.txt | grep "CSE" > cse_students.txt
+$ cat students.txt | grep "AIML" >> cse_students.txt
+$ cat cse_students.txt
+Ravi CSE
+Rahul CSE
+Priya AIML
+Kiran AIML
+
+=== Cleanup lab directory ===
+Done. Removed /home/komaravelli_sathwik/linux_lab_task2.
