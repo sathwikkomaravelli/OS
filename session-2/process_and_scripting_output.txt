@@ -1,0 +1,96 @@
+=== Linux System Info ===
+User: komaravelli_sathwik
+Host: sathwik
+OS:   Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+
+=== 1. ps (display active processes) ===
+$ ps
+    PID TTY          TIME CMD
+    332 pts/0    00:00:00 bash
+    481 pts/0    00:00:00 bash
+    487 pts/0    00:00:00 ps
+$ ps -e | head -n 6
+    PID TTY          TIME CMD
+      1 ?        00:00:01 systemd
+      2 hvc0     00:00:00 init-systemd(Ub
+      3 hvc0     00:00:00 init-watcher
+      7 hvc0     00:00:00 init
+     50 ?        00:00:00 systemd-journal
+$ ps -ef | head -n 6
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0 21 09:46 ?        00:00:01 /sbin/init
+root           2       1  0 09:46 hvc0     00:00:00 /init
+root           3       2  0 09:46 hvc0     00:00:00 init-watcher
+root           7       2  0 09:46 hvc0     00:00:00 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10 --log-truncate
+root          50       1  6 09:46 ?        00:00:00 /usr/lib/systemd/systemd-journald
+$ ps aux | head -n 6
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1 21.2  0.1  24616 15480 ?        Ss   09:46   0:01 /sbin/init
+root           2  0.2  0.0   3820  2524 hvc0     Sl+  09:46   0:00 /init
+root           3  0.0  0.0   3680  2224 hvc0     S+   09:46   0:00 init-watcher
+root           7  0.0  0.0   3820  2296 hvc0     Sl+  09:46   0:00 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10 --log-truncate
+root          50  6.0  0.2  50516 23020 ?        S<s  09:46   0:00 /usr/lib/systemd/systemd-journald
+
+=== 2. top (monitor processes in batch snapshot mode) ===
+$ top -b -n 1 | head -n 14   (interactive keys: q=quit, P=CPU, M=memory, k=kill)
+top - 09:46:21 up 0 min,  1 user,  load average: 0.08, 0.02, 0.01
+Tasks:  70 total,   1 running,  69 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  1.5 sy,  0.0 ni, 98.5 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   7608.8 total,   6515.3 free,    669.5 used,    574.3 buff/cache     
+MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   6939.3 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+      1 root      20   0   24616  15480  11484 S   0.0   0.2   0:01.08 systemd
+      2 root      20   0    3820   2524   2392 S   0.0   0.0   0:00.01 init-sy+
+      3 root      20   0    3680   2224   2120 S   0.0   0.0   0:00.00 init-wa+
+      7 root      20   0    3820   2296   2184 S   0.0   0.0   0:00.00 init
+     50 root      19  -1   50516  23020  21784 S   0.0   0.3   0:00.22 systemd+
+     82 systemd+  20   0   22292  14484  12040 S   0.0   0.2   0:00.13 systemd+
+     89 root      20   0   34776  12080   9200 S   0.0   0.2   0:00.40 systemd+
+
+=== 3. kill (terminate a background process) ===
+$ sleep 300 &
+[1] 496
+$ ps -p 496
+    PID TTY          TIME CMD
+    496 pts/0    00:00:00 sleep
+$ kill 496
+Process 496 terminated.
+$ ps -p 496   (verify gone)
+    PID TTY          TIME CMD
+(no active process with PID 496)
+
+=== 4. jobs, bg, and fg (job control) ===
+$ sleep 300 &
+$ jobs -l
+[1]+   499 Running                    sleep 300 &
+$ kill -STOP 499   (simulates Ctrl+Z suspend)
+$ jobs -l
+[1]+   499 Stopped (signal)           sleep 300
+$ bg %1   (resume suspended job in background)
+[1]+ sleep 300 &
+$ jobs -l
+[1]+   499 Running                    sleep 300 &
+[Note: interactively, 'fg %1' brings job 1 to foreground and Ctrl+C stops it]
+$ kill 499   (clean up background job)
+
+=== 5. Shell Script Automation (file_management.sh) ===
+$ touch Source/file1.txt Source/file2.txt Source/file3.txt Source/file4.csv
+$ ls Source/
+file1.txt
+file2.txt
+file3.txt
+file4.csv
+$ chmod +x file_management.sh && ./file_management.sh
+Backup directory created
+Copied: Source/file1.txt
+Copied: Source/file2.txt
+Copied: Source/file3.txt
+Total files copied: 3
+$ ls Backup/
+file1.txt
+file2.txt
+file3.txt
+
+=== Cleanup lab directory ===
+Done. Removed /home/komaravelli_sathwik/linux_lab_s2_task2.

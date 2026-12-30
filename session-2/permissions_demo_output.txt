@@ -1,0 +1,75 @@
+=== Linux System Info ===
+User: komaravelli_sathwik
+Host: sathwik
+OS:   Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+
+=== 1. Inspect Initial File Permissions (ls -l) ===
+echo "Welcome to Operating Systems Lab" > file1.txt
+$ ls -l file1.txt
+-rw-r--r-- 1 komaravelli_sathwik komaravelli_sathwik 33 Dec 30 09:46 file1.txt
+
+=== 2. chmod - Symbolic Method (u, g, o, +, -, =) ===
+$ chmod 644 file1.txt && ls -l file1.txt
+-rw-r--r-- 1 komaravelli_sathwik komaravelli_sathwik 33 Dec 30 09:46 file1.txt
+$ chmod u+x file1.txt && ls -l file1.txt
+-rwxr--r-- 1 komaravelli_sathwik komaravelli_sathwik 33 Dec 30 09:46 file1.txt
+$ chmod g+w file1.txt && ls -l file1.txt
+-rwxrw-r-- 1 komaravelli_sathwik komaravelli_sathwik 33 Dec 30 09:46 file1.txt
+$ chmod o-r file1.txt && ls -l file1.txt
+-rwxrw---- 1 komaravelli_sathwik komaravelli_sathwik 33 Dec 30 09:46 file1.txt
+
+=== 3. chmod - Octal Method (r=4, w=2, x=1) ===
+$ chmod 755 file1.txt && ls -l file1.txt
+-rwxr-xr-x 1 komaravelli_sathwik komaravelli_sathwik 33 Dec 30 09:46 file1.txt
+$ chmod 644 file1.txt && ls -l file1.txt
+-rw-r--r-- 1 komaravelli_sathwik komaravelli_sathwik 33 Dec 30 09:46 file1.txt
+$ chmod 600 file1.txt && ls -l file1.txt
+-rw------- 1 komaravelli_sathwik komaravelli_sathwik 33 Dec 30 09:46 file1.txt
+
+=== 4. Effect on Read Permission (r) ===
+$ chmod 200 file1.txt && cat file1.txt
+cat: file1.txt: Permission denied
+$ chmod u+r file1.txt && cat file1.txt
+Welcome to Operating Systems Lab
+
+=== 5. Effect on Write Permission (w) ===
+$ chmod 444 file1.txt && echo "New Line" >> file1.txt
+permissions_demo.sh: line 54: file1.txt: Permission denied
+$ chmod u+w file1.txt && echo "New Line" >> file1.txt && cat file1.txt
+Welcome to Operating Systems Lab
+New Line
+
+=== 6. Effect on Execute Permission (x) ===
+$ chmod 644 hello.sh && ./hello.sh
+permissions_demo.sh: line 65: ./hello.sh: Permission denied
+$ chmod u+x hello.sh && ./hello.sh
+Welcome to OS Lab
+
+=== 7. File Ownership (id, groups, chown) ===
+$ whoami; id -gn; groups
+komaravelli_sathwik
+komaravelli_sathwik
+komaravelli_sathwik adm cdrom sudo dip plugdev users
+$ id
+uid=1000(komaravelli_sathwik) gid=1000(komaravelli_sathwik) groups=1000(komaravelli_sathwik),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users)
+$ ls -l file1.txt
+-rw-r--r-- 1 komaravelli_sathwik komaravelli_sathwik 42 Dec 30 09:46 file1.txt
+$ chown root:root file1.txt   (non-root attempt)
+chown: changing ownership of 'file1.txt': Operation not permitted (os error 1)
+[Note: non-interactive sudo requires a password; run 'sudo chown root:root file1.txt' interactively]
+
+=== 8. umask - Default File & Directory Permissions ===
+$ umask
+0022
+$ umask -S
+u=rwx,g=rx,o=rx
+$ umask 022 && touch sample1.txt && mkdir Folder1 && ls -ld sample1.txt Folder1
+drwxr-xr-x 2 komaravelli_sathwik komaravelli_sathwik 4096 Dec 30 09:46 Folder1
+-rw-r--r-- 1 komaravelli_sathwik komaravelli_sathwik    0 Dec 30 09:46 sample1.txt
+$ umask 077 && touch sample2.txt && mkdir Folder2 && ls -ld sample2.txt Folder2
+drwx------ 2 komaravelli_sathwik komaravelli_sathwik 4096 Dec 30 09:46 Folder2
+-rw------- 1 komaravelli_sathwik komaravelli_sathwik    0 Dec 30 09:46 sample2.txt
+$ umask "$original_umask"   (restored original mask)
+
+=== Cleanup lab directory ===
+Done. Removed /home/komaravelli_sathwik/linux_lab_s2_task1.
